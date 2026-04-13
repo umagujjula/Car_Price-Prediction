@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Price Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #2c3e50, #4ca1af);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #2c3e50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 95%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1a252f;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🚗 Car Price Prediction</h1>
+
+    <div class="container">
+
+        <form action="/predict" method="post">
+
+            <input type="number" step="any" name="present_price" placeholder="Present Price (in Lakhs)" required>
+
+            <input type="number" name="kms_driven" placeholder="Kms Driven" required>
+
+            <input type="number" name="owner" placeholder="Number of Owners (0/1/2)" required>
+
+            <input type="number" name="age" placeholder="Car Age" required>
+
+            <input type="number" name="fuel_type" placeholder="Fuel Type (0=Petrol,1=Diesel,2=CNG)" required>
+
+            <input type="number" name="seller_type" placeholder="Seller Type (0=Dealer,1=Individual)" required>
+
+            <input type="number" name="transmission" placeholder="Transmission (0=Manual,1=Automatic)" required>
+
+            <button type="submit">Predict Price</button>
+
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">
+                Predicted Price: ₹ {{ prediction_text }}
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
